@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <title>दैनिक कार्य इन्ट्री</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; background: #f4f7f6; }
+    .box { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    input, textarea { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+    textarea { height: 110px; }
+    button { background: #1a73e8; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    #status { margin-left: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top">
+      <h2>दैनिक कार्य इन्ट्री</h2>
+      <a href="./report.html">अभिलेख हेर्नुहोस् →</a>
+    </div>
+    <form id="entryForm">
+      <label for="date">मिति:</label>
+      <input type="date" id="date" required>
+      <label for="desc">कार्य विवरण:</label>
+      <textarea id="desc" required></textarea>
+      <button type="submit" id="btn">सेभ गर्नुहोस्</button>
+      <span id="status"></span>
+    </form>
+  </div>
+  <script>
+    const API_URL = 'YOUR_APPS_SCRIPT_URL';
+    document.getElementById('date').valueAsDate = new Date();
+
+    document.getElementById('entryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn');
+      const status = document.getElementById('status');
+      btn.disabled = true;
+      status.textContent = 'सेभ हुँदैछ...';
+      status.style.color = '#555';
+
+      try {
+        // Apps Script POST मा CORS redirect छल्न text/plain प्रयोग गरिन्छ
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            date: document.getElementById('date').value,
+            description: document.getElementById('desc').value
+          })
+        });
+        const data = await res.json();
+        if (data.status === 'saved') {
+          document.getElementById('desc').value = '';
+          status.textContent = 'सेभ भयो!';
+          status.style.color = 'green';
+        } else {
+          throw new Error(data.message || 'सेभ भएन');
+        }
+      } catch (err) {
+        status.textContent = 'त्रुटि: ' + err.message;
+        status.style.color = 'red';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
