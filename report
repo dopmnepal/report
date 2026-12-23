@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <title>दैनिक रिपोर्ट पोर्टल</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 60px auto; padding: 20px; background: #f4f7f6; }
+    .card { background: #fff; padding: 28px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); text-align: center; }
+    a { display: inline-block; margin: 10px; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+    .entry { background: #1a73e8; color: #fff; }
+    .report { background: #e8f0fe; color: #1a73e8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>दैनिक कार्य रिपोर्ट</h2>
+    <a class="entry" href="./entry.html">डेटा इन्ट्री पेज</a>
+    <a class="report" href="./report.html">अभिलेख (रिपोर्ट) पेज</a>
+  </div>
+</body>
+</html>
